@@ -1,0 +1,49 @@
+<div class="user-detail">
+  <button class="user-detail__back" routerLink="/users" type="button">
+    ← Back to Users
+  </button>
+
+  <div *ngIf="user" class="user-detail__card">
+    <div class="user-detail__header">
+      <div class="user-detail__avatar">
+        {{ getUserInitials() }}
+      </div>
+      <div class="user-detail__info">
+        <h1 class="user-detail__name">{{ user.name }}</h1>
+        <p class="user-detail__role">{{ user.role }} • {{ user.status }}</p>
+      </div>
+      
+    </div>
+
+    <div class="user-detail__content">
+      <div class="user-detail__field">
+        <span class="user-detail__label">Username:</span>
+        <span class="user-detail__value">{{ user.username }}</span>
+      </div>
+      <div class="user-detail__field">
+        <span class="user-detail__label">Email:</span>
+        <span class="user-detail__value">{{ user.email }}</span>
+      </div>
+      <div class="user-detail__field">
+        <span class="user-detail__label">Phone:</span>
+        <span class="user-detail__value">{{ user.phone }}</span>
+      </div>
+      <div class="user-detail__field">
+        <span class="user-detail__label">Company:</span>
+        <span class="user-detail__value">{{ user.company.name }}</span>
+      </div>
+      <div class="user-detail__field">
+        <span class="user-detail__label">City:</span>
+        <span class="user-detail__value">{{ user.address.city }}</span>
+      </div>
+      <div class="user-detail__field">
+        <span class="user-detail__label">Website:</span>
+        <span class="user-detail__value">{{ user.website }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!user && !loading" class="user-detail__error">
+    <p>User not found</p>
+  </div>
+</div>

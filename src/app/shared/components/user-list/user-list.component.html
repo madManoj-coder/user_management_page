@@ -1,0 +1,185 @@
+<div class="user-management">
+  <!-- Title Section -->
+  <div class="user-management__header">
+    <div class="user-management__title-group">
+      <h1 class="user-management__title">User Management</h1>
+      <p class="user-management__greeting">Hi, Welcome to User Management</p>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="user-management__summary">
+    <div class="summary-card">
+      <div class="summary-card__header">
+        <h3 class="summary-card__title">Hostel Admin Count</h3>
+      </div>
+      <div class="summary-card__content">
+        <span class="summary-card__number">{{ getSummaryCounts().admins.total }}</span>
+        <div class="summary-card__status">
+          <div class="summary-card__status-item" *ngIf="getSummaryCounts().admins.active > 0">
+            <div class="summary-card__status-header">
+              <span class="summary-card__dot summary-card__dot--active">•</span>
+              <span class="summary-card__status-text">Active - {{ getSummaryCounts().admins.active }}</span>
+            </div>
+            <div class="summary-card__progress-bar" *ngIf="getSummaryCounts().admins.total > 0">
+              <div 
+                class="summary-card__progress-fill summary-card__progress-fill--active"
+                [style.width.%]="getSummaryCounts().admins.total > 0 ? (getSummaryCounts().admins.active / getSummaryCounts().admins.total * 100) : 0">
+              </div>
+            </div>
+          </div>
+          <div class="summary-card__status-item" *ngIf="getSummaryCounts().admins.inactive > 0">
+            <div class="summary-card__status-header">
+              <span class="summary-card__dot summary-card__dot--inactive">•</span>
+              <span class="summary-card__status-text">In-Active - {{ getSummaryCounts().admins.inactive }}</span>
+            </div>
+            <div class="summary-card__progress-bar" *ngIf="getSummaryCounts().admins.total > 0">
+              <div 
+                class="summary-card__progress-fill summary-card__progress-fill--inactive"
+                [style.width.%]="getSummaryCounts().admins.total > 0 ? (getSummaryCounts().admins.inactive / getSummaryCounts().admins.total * 100) : 0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-card__header">
+        <h3 class="summary-card__title">Hostel Staff Count</h3>
+      </div>
+      <div class="summary-card__content">
+        <span class="summary-card__number">{{ getSummaryCounts().staff.total }}</span>
+        <div class="summary-card__status">
+          <div class="summary-card__status-item" *ngIf="getSummaryCounts().staff.active > 0">
+            <div class="summary-card__status-header">
+              <span class="summary-card__dot summary-card__dot--active">•</span>
+              <span class="summary-card__status-text">Active - {{ getSummaryCounts().staff.active }}</span>
+            </div>
+            <div class="summary-card__progress-bar" *ngIf="getSummaryCounts().staff.total > 0">
+              <div 
+                class="summary-card__progress-fill summary-card__progress-fill--active"
+                [style.width.%]="getSummaryCounts().staff.total > 0 ? (getSummaryCounts().staff.active / getSummaryCounts().staff.total * 100) : 0">
+              </div>
+            </div>
+          </div>
+          <div class="summary-card__status-item" *ngIf="getSummaryCounts().staff.inactive > 0">
+            <div class="summary-card__status-header">
+              <span class="summary-card__dot summary-card__dot--inactive">•</span>
+              <span class="summary-card__status-text">In-Active - {{ getSummaryCounts().staff.inactive }}</span>
+            </div>
+            <div class="summary-card__progress-bar" *ngIf="getSummaryCounts().staff.total > 0">
+              <div 
+                class="summary-card__progress-fill summary-card__progress-fill--inactive"
+                [style.width.%]="getSummaryCounts().staff.total > 0 ? (getSummaryCounts().staff.inactive / getSummaryCounts().staff.total * 100) : 0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-card__header">
+        <h3 class="summary-card__title">Hostel Students Count</h3>
+      </div>
+      <div class="summary-card__content">
+        <span class="summary-card__number">{{ getSummaryCounts().students.total }}</span>
+        <div class="summary-card__status">
+          <div class="summary-card__status-item" *ngIf="getSummaryCounts().students.active > 0">
+            <div class="summary-card__status-header">
+              <span class="summary-card__dot summary-card__dot--active">•</span>
+              <span class="summary-card__status-text">Active - {{ getSummaryCounts().students.active }}</span>
+            </div>
+            <div class="summary-card__progress-bar" *ngIf="getSummaryCounts().students.total > 0">
+              <div 
+                class="summary-card__progress-fill summary-card__progress-fill--active"
+                [style.width.%]="getSummaryCounts().students.total > 0 ? (getSummaryCounts().students.active / getSummaryCounts().students.total * 100) : 0">
+              </div>
+            </div>
+          </div>
+          <div class="summary-card__status-item" *ngIf="getSummaryCounts().students.inactive > 0">
+            <div class="summary-card__status-header">
+              <span class="summary-card__dot summary-card__dot--inactive">•</span>
+              <span class="summary-card__status-text">In-Active - {{ getSummaryCounts().students.inactive }}</span>
+            </div>
+            <div class="summary-card__progress-bar" *ngIf="getSummaryCounts().students.total > 0">
+              <div 
+                class="summary-card__progress-fill summary-card__progress-fill--inactive"
+                [style.width.%]="getSummaryCounts().students.total > 0 ? (getSummaryCounts().students.inactive / getSummaryCounts().students.total * 100) : 0">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="user-management__filters">
+    <div class="user-management__role-filter">
+      <button 
+        class="role-dropdown-btn" 
+        (click)="toggleRoleDropdown()"
+        type="button">
+        {{ getRoleDisplayName(roleFilter) }}
+        <span class="role-dropdown-btn__arrow">▼</span>
+      </button>
+      
+      <div class="role-dropdown" *ngIf="showRoleDropdown" (click)="$event.stopPropagation()">
+        <a 
+          *ngFor="let role of roleOptions" 
+          class="role-dropdown__item"
+          [class.role-dropdown__item--active]="roleFilter === role"
+          (click)="onRoleSelect(role)">
+          {{ getRoleDisplayName(role) }}
+        </a>
+      </div>
+    </div>
+
+    <div class="user-management__tabs-wrapper">
+      <nav class="user-management__tabs justify-content-around">
+        <button
+          *ngFor="let s of statusTabs"
+          type="button"
+          class="user-management__tab"
+          [class.user-management__tab--active]="statusFilter === s"
+          (click)="onStatusTabClick(s)">
+          {{ s }}
+        </button>
+      </nav>
+
+      <div class="user-management__search-icon">
+        <input
+          type="text"
+          class="user-management__search-input w-100"
+          placeholder="Search"
+          [(ngModel)]="searchText"
+          (input)="onSearchChange()" />
+        <span class="user-management__search-icon-symbol">🔍</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading / Error States -->
+  <div class="user-management__state" *ngIf="loading || error">
+    <div *ngIf="loading" class="spinner"></div>
+    <p *ngIf="error" class="user-management__error">
+      {{ error }}
+      <button type="button" class="user-management__retry" (click)="fetchUsers()">Retry</button>
+    </p>
+  </div>
+
+  <!-- User Cards Grid -->
+  <div class="user-management__grid" *ngIf="!loading && !error">
+    <app-user-card
+      *ngFor="let user of filteredUsers"
+      [user]="user"
+      (viewProfile)="onViewProfile($event)">
+    </app-user-card>
+  </div>
+
+  <div *ngIf="!loading && !error && filteredUsers.length === 0" class="user-management__empty">
+    <p>No users found matching your filters.</p>
+  </div>
+</div>

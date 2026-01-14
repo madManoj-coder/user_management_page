@@ -1,0 +1,45 @@
+<header class="header">
+  <div class="header__left">
+    <button *ngIf="isMobile" class="header__menu-toggle" (click)="toggleSidebar()">☰</button>
+    <div class="header__left-content">
+      <h3 class="header__title">GHRCE BOYS HOSTEL</h3>
+      <p class="header__subtitle">Shradha Park, Nagpur</p>
+    </div>
+  </div>
+
+  <div class="header__center">
+    <div class="header__search">
+      <span class="header__search-icon">🔍</span>
+      <input 
+        type="text" 
+        class="header__search-input" 
+        placeholder="Q Search Hostel"
+        #searchInput>
+    </div>
+  </div>
+
+  <div class="header__right">
+    <div class="header__actions">
+      <button class="header__add-users-btn" (click)="toggleAddUsersDropdown()">
+        Add Users
+        <span class="header__dropdown-arrow">▼</span>
+      </button>
+      
+      <div class="header__dropdown" *ngIf="showAddUsersDropdown" (click)="$event.stopPropagation()">
+        <a class="header__dropdown-item" (click)="navigateToCreateStaff()">Add Staff</a>
+      </div>
+    </div>
+
+    <div class="header__notifications">
+      <span class="header__bell">🔔</span>
+    </div>
+
+    <div class="header__user">
+      <div class="header__avatar">V</div>
+      <div class="header__user-info">
+        <p class="header__user-name">Vaibhav</p>
+        <p class="header__user-role">Hostel Warden</p>
+      </div>
+    </div>
+  </div>
+</header>

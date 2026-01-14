@@ -1,0 +1,19 @@
+<aside class="sidebar" [class.sidebar--open]="isOpen" [class.sidebar--mobile]="isMobile">
+  <div class="sidebar__logo">
+    <h2 class="sidebar__logo-text">YOCO stys</h2>
+    <button *ngIf="isMobile" class="sidebar__close" (click)="close()">×</button>
+  </div>
+  
+  <nav class="sidebar__nav">
+    <a 
+      *ngFor="let item of menuItems" 
+      [routerLink]="item.route"
+      class="sidebar__nav-item"
+      [class.sidebar__nav-item--active]="item.active"
+      (click)="close()">
+      <span class="sidebar__nav-icon">{{ item.icon }}</span>
+      <span class="sidebar__nav-label">{{ item.label }}</span>
+    </a>
+  </nav>
+</aside>
+<div *ngIf="isMobile && isOpen" class="sidebar__overlay" (click)="close()"></div>

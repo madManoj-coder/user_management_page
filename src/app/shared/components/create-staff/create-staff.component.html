@@ -1,0 +1,141 @@
+<div class="create-staff-page">
+  <div class="create-staff-page__header">
+    <button class="create-staff-page__back" routerLink="/users" type="button">← Back</button>
+    <div class="create-staff-page__title-block">
+      <h1 class="create-staff-page__title">User Management</h1>
+      <p class="create-staff-page__subtitle">Hi, Welcome to User Management</p>
+    </div>
+  </div>
+
+  <div class="create-staff">
+    <div class="create-staff__sidebar">
+      <div 
+        class="create-staff__step" 
+        [class.create-staff__step--completed]="true"
+        (click)="setStep('personal')">
+        <span class="create-staff__step-indicator create-staff__step-indicator--completed">✓</span>
+        <span class="create-staff__step-label">Personal Details</span>
+      </div>
+
+      <div 
+        class="create-staff__step" 
+        [class.create-staff__step--active]="activeStep === 'kyc'"
+        (click)="setStep('kyc')">
+        <span class="create-staff__step-indicator create-staff__step-indicator--active"></span>
+        <span class="create-staff__step-label">KYC Documents</span>
+      </div>
+
+      <div 
+        class="create-staff__step create-staff__step--disabled">
+        <span class="create-staff__step-indicator"></span>
+        <span class="create-staff__step-label">Vehicle Details</span>
+      </div>
+    </div>
+
+    <div class="create-staff__card">
+      <div class="create-staff__card-header">
+        <h2 class="create-staff__card-title">Create Staff</h2>
+        <div class="create-staff__avatar-wrapper">
+          <div class="create-staff__avatar">👤</div>
+          <button class="create-staff__avatar-edit" type="button">📷</button>
+        </div>
+      </div>
+
+      <form [formGroup]="form" class="create-staff__form" (ngSubmit)="submit()">
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">Your Role</label>
+          <select class="create-staff__input" formControlName="role">
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="staff">Staff</option>
+            <option value="warden">Hostel Warden</option>
+          </select>
+        </div>
+
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">User Name</label>
+          <input class="create-staff__input" type="text" formControlName="username" placeholder="Type Here" />
+        </div>
+
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">Password</label>
+          <div class="create-staff__input-wrapper">
+            <input 
+              class="create-staff__input" 
+              [type]="showPassword ? 'text' : 'password'" 
+              formControlName="password" 
+              placeholder="Type Here" />
+            <span class="create-staff__input-icon" (click)="togglePassword()">👁</span>
+          </div>
+        </div>
+
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">Phone Number</label>
+          <input class="create-staff__input" type="tel" formControlName="phone" placeholder="+91" />
+        </div>
+
+        <div class="create-staff__field-row create-staff__field-row--double">
+          <div>
+            <label class="create-staff__label">Date of Birth</label>
+            <input class="create-staff__input" type="text" formControlName="dob" placeholder="DD/MM/YY" />
+          </div>
+          <div>
+            <label class="create-staff__label">Blood Group</label>
+            <input class="create-staff__input create-staff__input--small" type="text" formControlName="bloodGroup" placeholder="B+" />
+          </div>
+        </div>
+
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">Joining Date</label>
+          <input class="create-staff__input" type="text" formControlName="joiningDate" placeholder="DD/MM/YY" />
+        </div>
+
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">Gender</label>
+          <div class="create-staff__gender-group">
+            <button 
+              type="button" 
+              class="create-staff__gender-btn" 
+              [class.create-staff__gender-btn--active]="form.value.gender === 'female'"
+              (click)="setGender('female')">
+              👩 Female
+            </button>
+            <button 
+              type="button" 
+              class="create-staff__gender-btn" 
+              [class.create-staff__gender-btn--active]="form.value.gender === 'male'"
+              (click)="setGender('male')">
+              👨 Male
+            </button>
+            <button 
+              type="button" 
+              class="create-staff__gender-btn" 
+              [class.create-staff__gender-btn--active]="form.value.gender === 'other'"
+              (click)="setGender('other')">
+              🧑 Other
+            </button>
+          </div>
+        </div>
+
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">Father Name</label>
+          <input class="create-staff__input" type="text" formControlName="fatherName" placeholder="Optional" />
+        </div>
+
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">Mother Name</label>
+          <input class="create-staff__input" type="text" formControlName="motherName" placeholder="Optional" />
+        </div>
+
+        <div class="create-staff__field-row">
+          <label class="create-staff__label">Spouse Name</label>
+          <input class="create-staff__input" type="text" formControlName="spouseName" placeholder="Optional" />
+        </div>
+
+        <div class="create-staff__actions">
+          <button type="submit" class="create-staff__submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

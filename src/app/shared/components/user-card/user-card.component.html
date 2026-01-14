@@ -1,0 +1,32 @@
+<div class="user-card">
+  <div class="user-card__label">{{ getRoleLabel() }} {{ formatId(user.id) }}</div>
+  
+  <div
+  class="user-card__toggle"
+  [ngClass]="{
+    'user-card__toggle--active': user.status === 'Active',
+    'user-card__toggle--inactive': user.status !== 'Active'
+  }">
+
+  <div class="user-card__toggle-slider"></div>
+</div>
+
+
+  <div class="user-card__avatar" [class.user-card__avatar--fallback]="imageError">
+    <img 
+      *ngIf="!imageError"
+      [src]="getAvatarUrl()" 
+      [alt]="user.name"
+      class="user-card__avatar-img"
+      (error)="onImageError($event)">
+    <span *ngIf="imageError" class="user-card__avatar-fallback">{{ getUserInitials() }}</span>
+  </div>
+
+  <h3 class="user-card__name">{{ user.name }}</h3>
+  <p class="user-card__id">{{ formatUserId(user.id) }}</p>
+  <p class="user-card__phone">{{ user.phone }}</p>
+
+  <button class="user-card__button" type="button" (click)="onViewProfile()">
+    View Profile
+  </button>
+</div>
