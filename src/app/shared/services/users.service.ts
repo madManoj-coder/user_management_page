@@ -8,12 +8,12 @@ import { RoleType, StatusType, User } from '../model/user.model';
   providedIn: 'root'
 })
 export class UsersService {
-  private readonly usersApI = environment.users;
+  private readonly usersApi = `${environment.users}`;
 
   constructor(private http: HttpClient) {}
 
   getUsers(): Observable<User[]> {
-    return this.http.get<User[]>(this.usersApI).pipe(
+    return this.http.get<User[]>(this.usersApi).pipe(
       map((users: User[]) =>
         users.map((user: User) => ({
           ...user,
